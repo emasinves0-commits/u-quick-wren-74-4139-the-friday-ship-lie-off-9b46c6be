@@ -1,12 +1,13 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// The lie that pushes the button is not optimism about the code. It is the
-// paperwork that already escaped: the release notes went out claiming a
-// clean Friday ship, so the deploy stops being the risk. Retracting the
-// announcement becomes the incident, and shipping becomes damage control.
+// The lie that pushes the button is statistical self-hypnosis: three clean
+// Fridays get promoted into evidence, and the fourth ship stops being a
+// gamble. It becomes an obligation — the streak must be honored, the way
+// a methodology would demand. The smug rigor of "sample size" is the voice
+// a tired shipper actually thinks in at 4:58, and the punch lands last.
 const ENTRY =
-  "The release notes already say 'shipped Friday, zero downtime' — unpublishing them now would be the real incident.";
+  "Three for three on Fridays. The fourth ship is just honoring the sample size.";
 
 const FILE_NAME = "entry.txt";
 const DEFAULT_OUTPUT_DIR = "/output";
@@ -15,9 +16,11 @@ const MAX_CHARS = 140;
 // Throws unless the text is 1-MAX_CHARS characters, not only whitespace,
 // and has no trailing newline. Returns the text unchanged.
 function guard(text: string): string {
-  if (text.length < 1 || text.length > MAX_CHARS) {
+  // The house gate counts characters, not bytes: 1-140 UTF-8 characters.
+  const chars = [...text].length;
+  if (chars < 1 || chars > MAX_CHARS) {
     throw new Error(
-      `entry must be 1-${MAX_CHARS} characters, got ${text.length}`,
+      `entry must be 1-${MAX_CHARS} characters, got ${chars}`,
     );
   }
   if (text.trim().length === 0) {
